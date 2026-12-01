@@ -118,11 +118,18 @@ vendor/bin/svg-parser translate file.svg map.json out.svg
 vendor/bin/svg-parser flip file.svg rtl out.svg
 ```
 
+## Example script
+
+```bash
+composer install
+php example.php
+```
+
 ## Package layout
 
 ```
 src/
-  SvgParser.php              # fluent API
+  SvgParser.php
   Dom/SvgDocument.php
   Text/TextExtractor.php
   Text/TextTranslator.php
@@ -134,7 +141,10 @@ src/
     Facades/SvgParser.php
 config/svg-parser.php
 bin/svg-parser
+example.php
+tests/
 ```
+
 
 ## Requirements
 
