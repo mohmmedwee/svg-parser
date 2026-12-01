@@ -48,9 +48,6 @@
             }
         }
     },
-    "bin": [
-        "bin/svg-parser"
-    ],
     "minimum-stability": "stable",
     "prefer-stable": true,
     "config": {

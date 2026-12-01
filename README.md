@@ -1,18 +1,16 @@
 # mohmmedwee/svg-parser
 
-Extract text, translate strings, and horizontally flip SVG layouts for RTL/LTR.
+Extract text, translate strings, and flip SVG layouts for RTL/LTR.
 
-Works **standalone** (Composer) and as a **Laravel** package (auto-discovery).
+Laravel package — call it from your app (facade or DI). No CLI.
 
 ## Install
-
-### Standalone / any PHP project
 
 ```bash
 composer require mohmmedwee/svg-parser
 ```
 
-### From GitHub (until Packagist)
+From GitHub (until Packagist):
 
 ```json
 {
@@ -28,50 +26,25 @@ composer require mohmmedwee/svg-parser
 }
 ```
 
-### Local path (this repo)
+Laravel auto-discovers the service provider and `SvgParser` facade.
 
-In your Laravel/app `composer.json`:
-
-```json
-{
-  "repositories": [
-    {
-      "type": "path",
-      "url": "../svg_parser",
-      "options": { "symlink": true }
-    }
-  ],
-  "require": {
-    "mohmmedwee/svg-parser": "*"
-  }
-}
-```
-
-Then:
-
-```bash
-composer update mohmmedwee/svg-parser
-```
-
-Laravel **10–12** auto-discovers the service provider and `SvgParser` facade.
-
-Publish config (optional):
+Optional config:
 
 ```bash
 php artisan vendor:publish --tag=svg-parser-config
 ```
 
-## Usage (PHP)
+## Usage in Laravel
+
+### Facade
 
 ```php
-use Mohmmedwee\SvgParser\SvgParser;
+use SvgParser;
 
-$svg = SvgParser::load(storage_path('app/diagram.svg'));
+$texts = SvgParser::load(storage_path('app/diagram.svg'))->extractTexts();
 
-$texts = $svg->extractTexts();
-// [['id'=>0,'path'=>'text < g#header','text'=>'Hello','script'=>'ltr'], ...]
-
-$svg->translate([
+SvgParser::load(storage_path('app/diagram.svg'))
+    ->translate([
         'Hello' => 'مرحبا',
         'World' => 'العالم',
     ])
@@ -79,74 +52,58 @@ $svg->translate([
     ->save(storage_path('app/diagram.ar.rtl.svg'));
 ```
 
-From XML string:
-
-```php
-$svg = SvgParser::fromString($xml)->translate($map)->flip('rtl');
-echo $svg->toXml();
-```
-
-## Usage (Laravel facade)
-
-```php
-use SvgParser;
-
-SvgParser::load($path)
-    ->translate($map)
-    ->flip() // uses config('svg-parser.default_flip_direction')
-    ->save($out);
-```
-
-Or inject the manager:
+### Dependency injection
 
 ```php
 use Mohmmedwee\SvgParser\Laravel\SvgParserManager;
 
-public function __construct(private SvgParserManager $svg) {}
-
-public function handle(): void
+class LocalizeSvgAction
 {
-    $this->svg->load($path)->translate($map)->flip('rtl')->save($out);
+    public function __construct(private SvgParserManager $svg) {}
+
+    public function handle(string $path, array $map, string $out): void
+    {
+        $this->svg
+            ->load($path)
+            ->translate($map)
+            ->flip('rtl')
+            ->save($out);
+    }
 }
 ```
 
-## CLI
+### From XML string
 
-```bash
-vendor/bin/svg-parser extract file.svg
-vendor/bin/svg-parser translate file.svg map.json out.svg
-vendor/bin/svg-parser flip file.svg rtl out.svg
+```php
+use SvgParser;
+
+$xml = SvgParser::fromString($svgXml)
+    ->translate($map)
+    ->flip('rtl')
+    ->toXml();
 ```
 
-## Example script
+## API
+
+| Method | Description |
+|--------|-------------|
+| `load($path)` | Open an SVG file |
+| `fromString($xml)` | Open SVG XML |
+| `extractTexts()` | List translatable strings |
+| `translate($map)` | Replace text (`source => target` or id map) |
+| `flip('rtl'\|'ltr')` | Mirror layout (default from config) |
+| `save($path)` | Write file |
+| `toXml()` | Return XML string |
+
+## Example
 
 ```bash
 composer install
 php example.php
 ```
 
-## Package layout
-
-```
-src/
-  SvgParser.php
-  Dom/SvgDocument.php
-  Text/TextExtractor.php
-  Text/TextTranslator.php
-  Flip/LayoutFlipper.php
-  Support/...
-  Laravel/
-    SvgParserServiceProvider.php
-    SvgParserManager.php
-    Facades/SvgParser.php
-config/svg-parser.php
-bin/svg-parser
-example.php
-tests/
-```
-
-
 ## Requirements
 
 - PHP 8.1+
 - ext-dom, ext-libxml, ext-mbstring
+- Laravel 10–12 (for facade / container)
