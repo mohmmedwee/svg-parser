@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="1400" viewBox="0 0 960 1400">
+  <title>Complex Dashboard Mock</title>
+  <desc>Stress-test SVG: nested transforms, textPath, symbols, filters, clips, mixed anchors</desc>
+
+  <defs>
+    <style type="text/css"><![CDATA[
+      .h1 { font: 700 34px "Avenir Next", "Segoe UI", sans-serif; fill: #0b1324; }
+      .h2 { font: 650 20px "Avenir Next", "Segoe UI", sans-serif; fill: #1e293b; }
+      .body { font: 15px "Avenir Next", "Segoe UI", sans-serif; fill: #334155; }
+      .muted { font: 12px "Avenir Next", "Segoe UI", sans-serif; fill: #64748b; }
+      .kpi { font: 700 28px "Avenir Next", "Segoe UI", sans-serif; fill: #0f172a; }
+      .chip { font: 600 11px "Avenir Next", "Segoe UI", sans-serif; fill: #fff; }
+    ]]></style>
+
+    <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#fde68a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0.15"/>
+    </radialGradient>
+
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+    <filter id="blurSoft">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+
+    <clipPath id="heroClip">
+      <rect x="40" y="40" width="880" height="180" rx="28"/>
+    </clipPath>
+    <clipPath id="avatarClip">
+      <circle cx="0" cy="0" r="28"/>
+    </clipPath>
+
+    <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/>
+    </marker>
+
+    <path id="curveBanner" d="M 80 620 C 220 560, 340 700, 500 620 S 780 540, 880 620"/>
+    <path id="arcFooter" d="M 120 1280 A 360 90 0 0 1 840 1280"/>
+
+    <symbol id="iconBolt" viewBox="0 0 24 24">
+      <path d="M13 2 L4 14 H11 L10 22 L20 9 H13 Z" fill="#fbbf24"/>
+    </symbol>
+    <symbol id="badgeLive" viewBox="0 0 90 28">
+      <rect width="90" height="28" rx="14" fill="#ef4444"/>
+      <circle cx="16" cy="14" r="4" fill="#fff"/>
+      <text x="52" y="18" text-anchor="middle" class="chip" font-size="11">LIVE</text>
+    </symbol>
+    <symbol id="miniCard" viewBox="0 0 160 70">
+      <rect width="160" height="70" rx="12" fill="#fff" stroke="#e2e8f0"/>
+      <text x="16" y="28" class="muted" font-size="11">Segment</text>
+      <text x="16" y="52" class="h2" font-size="18">Growth</text>
+    </symbol>
+  </defs>
+
+  <rect width="960" height="1400" fill="#eef2ff"/>
+  <circle cx="860" cy="120" r="140" fill="url(#glow)" filter="url(#blurSoft)" opacity="0.7"/>
+  <circle cx="80" cy="980" r="160" fill="#c4b5fd" opacity="0.25" filter="url(#blurSoft)"/>
+
+  <g id="hero" clip-path="url(#heroClip)" filter="url(#softShadow)">
+    <rect x="40" y="40" width="880" height="180" fill="url(#heroGrad)"/>
+    <circle cx="820" cy="70" r="90" fill="#fff" opacity="0.08"/>
+    <circle cx="120" cy="200" r="70" fill="#fff" opacity="0.08"/>
+    <text x="72" y="118" class="h1" fill="#ffffff">Operations Command Center</text>
+    <text x="72" y="152" class="body" fill="#e0e7ff">Realtime health across regions, fleets, and services</text>
+    <use href="#badgeLive" x="780" y="62" width="100" height="32"/>
+  </g>
+
+  <g id="kpis" transform="translate(40 250)">
+    <g id="kpi1" filter="url(#softShadow)">
+      <rect width="280" height="110" rx="18" fill="url(#panelGrad)"/>
+      <use href="#iconBolt" x="22" y="22" width="28" height="28"/>
+      <text x="60" y="42" class="muted">Active incidents</text>
+      <text x="22" y="84" class="kpi">128</text>
+      <text x="90" y="84" class="body" fill="#16a34a">-12% week over week</text>
+    </g>
+    <g id="kpi2" transform="translate(300 0)" filter="url(#softShadow)">
+      <rect width="280" height="110" rx="18" fill="url(#panelGrad)"/>
+      <text x="22" y="42" class="muted">Mean restore time</text>
+      <text x="22" y="84" class="kpi">14m</text>
+      <text x="100" y="84" class="body" fill="#dc2626">+3m vs target</text>
+    </g>
+    <g id="kpi3" transform="translate(600 0)" filter="url(#softShadow)">
+      <rect width="280" height="110" rx="18" fill="url(#panelGrad)"/>
+      <text x="22" y="42" class="muted">Customer impact</text>
+      <text x="22" y="84" class="kpi">0.4%</text>
+      <text x="110" y="84" class="body">Within SLA envelope</text>
+    </g>
+  </g>
+
+  <g id="summary" transform="translate(40 400)">
+    <rect width="880" height="90" rx="16" fill="#fff" stroke="#e2e8f0"/>
+    <text x="28" y="38" class="h2">Weekly narrative</text>
+    <text x="28" y="66" class="body">
+      Throughput hit <tspan font-weight="700" fill="#2563eb">2.4M events</tspan>
+      with <tspan font-style="italic">peak latency</tspan> under
+      <tspan font-weight="700" fill="#16a34a">180ms</tspan>
+      - see notes <tspan baseline-shift="super" font-size="10">*</tspan>.
+    </text>
+  </g>
+
+  <g id="chart" transform="translate(40 520)" filter="url(#softShadow)">
+    <rect width="560" height="220" rx="16" fill="#fff"/>
+    <text x="24" y="36" class="h2">Incident volume</text>
+    <text x="24" y="56" class="muted">Last 8 weeks - normalized</text>
+    <g stroke="#e2e8f0" stroke-width="1">
+      <line x1="40" y1="90" x2="520" y2="90"/>
+      <line x1="40" y1="130" x2="520" y2="130"/>
+      <line x1="40" y1="170" x2="520" y2="170"/>
+    </g>
+    <polyline
+      points="40,170 100,150 160,155 220,120 280,110 340,95 400,100 480,70"
+      fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowHead)"/>
+    <circle cx="480" cy="70" r="6" fill="#f59e0b"/>
+    <text x="40" y="205" class="muted">W1</text>
+    <text x="160" y="205" class="muted">W3</text>
+    <text x="280" y="205" class="muted">W5</text>
+    <text x="400" y="205" class="muted">W7</text>
+    <text x="520" y="205" class="muted" text-anchor="end">W8</text>
+  </g>
+
+  <g id="side" transform="translate(620 520)">
+    <g filter="url(#softShadow)">
+      <rect width="300" height="220" rx="16" fill="#0f172a"/>
+      <text x="24" y="40" class="h2" fill="#f8fafc">Priority queue</text>
+      <text x="24" y="78" class="body" fill="#cbd5e1">1. Database failover drill</text>
+      <text x="24" y="108" class="body" fill="#cbd5e1">2. Edge cache warm-up</text>
+      <text x="24" y="138" class="body" fill="#cbd5e1">3. Billing webhook retries</text>
+      <text x="24" y="180" class="muted" fill="#94a3b8">Updated 4 minutes ago</text>
+    </g>
+  </g>
+
+  <path d="M 80 620 C 220 560, 340 700, 500 620 S 780 540, 880 620" fill="none" stroke="#a5b4fc" stroke-width="2" opacity="0.7"/>
+  <text class="body" font-size="18" fill="#312e81">
+    <textPath href="#curveBanner" startOffset="4%">Signals travel farther when teams share one picture of truth</textPath>
+  </text>
+
+  <g id="team" transform="translate(40 760)" filter="url(#softShadow)">
+    <rect width="880" height="160" rx="18" fill="#fff"/>
+    <text x="28" y="40" class="h2">On-call roster</text>
+    <text x="28" y="64" class="muted">Primary / Secondary / Shadow</text>
+
+    <g transform="translate(40 100)">
+      <g clip-path="url(#avatarClip)">
+        <rect x="-28" y="-28" width="56" height="56" fill="#38bdf8"/>
+      </g>
+      <text x="40" y="0" class="body">Amira Hassan</text>
+      <text x="40" y="18" class="muted">EU-West - Primary</text>
+    </g>
+    <g transform="translate(320 100)">
+      <g clip-path="url(#avatarClip)">
+        <rect x="-28" y="-28" width="56" height="56" fill="#a78bfa"/>
+      </g>
+      <text x="40" y="0" class="body">Jonah Reed</text>
+      <text x="40" y="18" class="muted">US-East - Secondary</text>
+    </g>
+    <g transform="translate(600 100)">
+      <g clip-path="url(#avatarClip)">
+        <rect x="-28" y="-28" width="56" height="56" fill="#34d399"/>
+      </g>
+      <text x="40" y="0" class="body">Mei Chen</text>
+      <text x="40" y="18" class="muted">APAC - Shadow</text>
+    </g>
+  </g>
+
+  <a href="https://example.com/runbook" target="_blank">
+    <rect x="40" y="950" width="220" height="48" rx="12" fill="#4f46e5"/>
+    <text x="150" y="980" text-anchor="middle" fill="#fff" class="body" font-weight="700">Open runbook</text>
+  </a>
+  <a xlink:href="https://example.com/status">
+    <text x="290" y="980" class="body" fill="#2563eb" text-decoration="underline">View public status page</text>
+  </a>
+  <use href="#miniCard" x="740" y="940" width="180" height="78"/>
+
+  <g id="specialchars" transform="translate(40 1030)">
+    <text class="body" y="0">Tom &amp; Jerry &lt;3 &quot;quotes&quot; &#169; 2026 - cafe</text>
+    <text class="body" y="26">Threshold: 5 &lt; load &gt; 3 | 100% sure | 50% off</text>
+    <text class="body" y="52" xml:space="preserve">Spaces   must   remain   intact</text>
+  </g>
+
+  <g id="arabic" transform="translate(920 1140)" direction="rtl">
+    <text class="h2" text-anchor="end" font-size="22">&#1605;&#1585;&#1603;&#1586; &#1602;&#1610;&#1575;&#1583;&#1577; &#1575;&#1604;&#1593;&#1605;&#1604;&#1610;&#1575;&#1578;</text>
+    <text class="body" y="32" text-anchor="end">&#1605;&#1585;&#1575;&#1602;&#1576;&#1577; &#1601;&#1608;&#1585;&#1610;&#1577; &#1593;&#1576;&#1585; &#1575;&#1604;&#1605;&#1606;&#1575;&#1591;&#1602; &#1608;&#1575;&#1604;&#1571;&#1587;&#1591;&#1608;&#1604; &#1608;&#1575;&#1604;&#1582;&#1583;&#1605;&#1575;&#1578;</text>
+    <text class="body" y="60" text-anchor="end">
+      <tspan>&#1575;&#1604;&#1581;&#1608;&#1575;&#1583;&#1579; &#1575;&#1604;&#1606;&#1588;&#1591;&#1577;:</tspan>
+      <tspan font-weight="700" fill="#16a34a"> &#1633;&#1634;&#1639;</tspan>
+    </text>
+  </g>
+
+  <path d="M 120 1280 A 360 90 0 0 1 840 1280" fill="none" stroke="#c7d2fe" stroke-width="2"/>
+  <text class="body" font-size="16" fill="#4338ca">
+    <textPath xlink:href="#arcFooter" startOffset="50%" text-anchor="middle">Stay calm, page wisely, write the postmortem</textPath>
+  </text>
+
+  <g id="footer" transform="translate(0 1330)">
+    <line x1="40" y1="0" x2="920" y2="0" stroke="#c7d2fe"/>
+    <text x="480" y="36" text-anchor="middle" class="muted">&#169; 2026 Northwind Reliability - Confidential - contact: ops@example.com</text>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Mohmmedwee\SvgParser\SvgParser;
+
+$autoloadCandidates = [
+    __DIR__ . '/../vendor/autoload.php',
+    __DIR__ . '/../../../autoload.php',
+];
+
+$autoload = null;
+foreach ($autoloadCandidates as $candidate) {
+    if (is_file($candidate)) {
+        $autoload = $candidate;
+        break;
+    }
+}
+
+if ($autoload === null) {
+    fwrite(STDERR, "Composer autoload not found. Run: composer install\n");
+    exit(1);
+}
+
+require $autoload;
+
+if ($argc < 3) {
+    fwrite(STDERR, "Usage:\n");
+    fwrite(STDERR, "  svg-parser extract <input.svg>\n");
+    fwrite(STDERR, "  svg-parser translate <input.svg> <translations.json> [output.svg]\n");
+    fwrite(STDERR, "  svg-parser flip <input.svg> <rtl|ltr> [output.svg]\n");
+    exit(1);
+}
+
+$command = $argv[1];
+$input = $argv[2];
+
+try {
+    $svg = SvgParser::load($input);
+} catch (Throwable $e) {
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(1);
+}
+
+match ($command) {
+    'extract' => (static function () use ($svg): void {
+        echo json_encode($svg->extractTexts(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n";
+    })(),
+    'translate' => (static function () use ($svg, $argv): void {
+        $mapFile = $argv[3] ?? null;
+        if ($mapFile === null || ! is_readable($mapFile)) {
+            fwrite(STDERR, "Provide a readable translations.json\n");
+            exit(1);
+        }
+        $map = json_decode((string) file_get_contents($mapFile), true);
+        if (! is_array($map)) {
+            fwrite(STDERR, "Invalid JSON map\n");
+            exit(1);
+        }
+        $out = $argv[4] ?? preg_replace('/\.svg$/i', '.translated.svg', (string) $svg->getPath());
+        $svg->translate($map)->save((string) $out);
+        echo "Saved: {$out}\n";
+    })(),
+    'flip' => (static function () use ($svg, $argv): void {
+        $direction = strtolower($argv[3] ?? 'rtl');
+        $out = $argv[4] ?? preg_replace('/\.svg$/i', ".{$direction}.svg", (string) $svg->getPath());
+        $svg->flip($direction)->save((string) $out);
+        echo "Saved: {$out}\n";
+    })(),
+    default => (static function () use ($command): void {
+        fwrite(STDERR, "Unknown command: {$command}\n");
+        exit(1);
+    })(),
+};

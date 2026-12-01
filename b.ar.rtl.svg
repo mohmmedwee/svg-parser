@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" data-flip="rtl">
+  <title>Product Card</title><g data-svg-flip-root="1" transform="translate(640,0) scale(-1,1)"><rect width="640" height="360" fill="#0f766e"/><rect x="24" y="24" width="592" height="312" rx="16" fill="#ecfdf5"/><circle cx="120" cy="140" r="48" fill="#14b8a6"/><g data-svg-unmirror="1" transform="translate(200 120) scale(-1 1) translate(-200 -120)"><text x="200" y="120" font-family="Georgia, serif" font-size="28" fill="#134e4a" data-svg-dir-orig="" direction="rtl" data-svg-dir-managed="1">طقم البداية الجديدة</text></g><g data-svg-unmirror="1" transform="translate(200 156) scale(-1 1) translate(-200 -156)"><text x="200" y="156" font-family="Georgia, serif" font-size="16" fill="#115e59" data-svg-dir-orig="" direction="rtl" data-svg-dir-managed="1">كل ما تحتاجه للأسبوع الأول.</text></g><g transform="translate(200 200)">
+    <rect width="160" height="44" rx="8" fill="#0f766e"/>
+    <g data-svg-unmirror="1" transform="translate(80 28) scale(-1 1) translate(-80 -28)"><text x="80" y="28" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#ecfdf5" data-svg-dir-orig="" direction="rtl" data-svg-dir-managed="1">اشتر الآن</text></g>
+  </g><g data-svg-unmirror="1" transform="translate(600 320) scale(-1 1) translate(-600 -320)"><text x="600" y="320" text-anchor="end" font-family="Georgia, serif" font-size="12" fill="#115e59" data-svg-dir-orig="" direction="rtl" data-svg-dir-managed="1">من ٢٩$</text></g></g>
+  
+  
+  
+  
+  
+  
+  
+</svg>
