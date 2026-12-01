@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 /**
- * Minimal usage example for ostah/svg-parser.
+ * Minimal usage example for mohmmedwee/svg-parser.
  *
  * Run: php example.php
  */
 
 require __DIR__ . '/vendor/autoload.php';
 
-use Ostah\SvgParser\SvgParser;
+use Mohmmedwee\SvgParser\SvgParser;
 
 $xml = <<<'SVG'
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">

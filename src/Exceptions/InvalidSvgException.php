@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Ostah\SvgParser\Exceptions;
+namespace Mohmmedwee\SvgParser\Exceptions;
 
 final class InvalidSvgException extends SvgParserException
 {

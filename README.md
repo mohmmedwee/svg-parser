@@ -1,4 +1,4 @@
-# ostah/svg-parser
+# mohmmedwee/svg-parser
 
 Extract text, translate strings, and flip SVG layouts for RTL/LTR.
 
@@ -9,7 +9,7 @@ Methods are independent. You can **flip only**, translate only, extract only, or
 ## Install
 
 ```bash
-composer require ostah/svg-parser
+composer require mohmmedwee/svg-parser
 ```
 
 From GitHub (until Packagist):
@@ -19,11 +19,11 @@ From GitHub (until Packagist):
   "repositories": [
     {
       "type": "vcs",
-      "url": "https://github.com/Ostah/svg-parser"
+      "url": "https://github.com/mohmmedwee/svg-parser"
     }
   ],
   "require": {
-    "ostah/svg-parser": "dev-main"
+    "mohmmedwee/svg-parser": "dev-main"
   }
 }
 ```
@@ -67,7 +67,7 @@ $xml = SvgParser::fromString($svgXml)
 With dependency injection:
 
 ```php
-use Ostah\SvgParser\Laravel\SvgParserManager;
+use Mohmmedwee\SvgParser\Laravel\SvgParserManager;
 
 public function __construct(private SvgParserManager $svg) {}
 
@@ -133,7 +133,7 @@ SvgParser::load(storage_path('app/diagram.svg'))
 
 ## Exceptions
 
-All package errors extend `Ostah\SvgParser\Exceptions\SvgParserException`.
+All package errors extend `Mohmmedwee\SvgParser\Exceptions\SvgParserException`.
 
 | Exception | When |
 |-----------|------|
@@ -146,7 +146,7 @@ All package errors extend `Ostah\SvgParser\Exceptions\SvgParserException`.
 Laravel example:
 
 ```php
-use Ostah\SvgParser\Exceptions\SvgParserException;
+use Mohmmedwee\SvgParser\Exceptions\SvgParserException;
 use SvgParser;
 
 try {

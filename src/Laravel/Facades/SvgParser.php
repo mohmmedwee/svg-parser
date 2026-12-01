@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Ostah\SvgParser\Laravel\Facades;
+namespace Mohmmedwee\SvgParser\Laravel\Facades;
 
-use Ostah\SvgParser\Laravel\SvgParserManager;
+use Mohmmedwee\SvgParser\Laravel\SvgParserManager;
 use Illuminate\Support\Facades\Facade;
 
 /**
- * @method static \Ostah\SvgParser\SvgParser load(string $path)
- * @method static \Ostah\SvgParser\SvgParser fromString(string $xml)
+ * @method static \Mohmmedwee\SvgParser\SvgParser load(string $path)
+ * @method static \Mohmmedwee\SvgParser\SvgParser fromString(string $xml)
  *
  * @see SvgParserManager
  */

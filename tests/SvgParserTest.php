@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Ostah\SvgParser\Tests;
+namespace Mohmmedwee\SvgParser\Tests;
 
-use Ostah\SvgParser\Exceptions\InvalidFlipDirectionException;
-use Ostah\SvgParser\Exceptions\InvalidSvgException;
-use Ostah\SvgParser\Exceptions\InvalidTranslationMapException;
-use Ostah\SvgParser\Exceptions\SvgFileNotFoundException;
-use Ostah\SvgParser\Exceptions\SvgSaveException;
-use Ostah\SvgParser\SvgParser;
+use Mohmmedwee\SvgParser\Exceptions\InvalidFlipDirectionException;
+use Mohmmedwee\SvgParser\Exceptions\InvalidSvgException;
+use Mohmmedwee\SvgParser\Exceptions\InvalidTranslationMapException;
+use Mohmmedwee\SvgParser\Exceptions\SvgFileNotFoundException;
+use Mohmmedwee\SvgParser\Exceptions\SvgSaveException;
+use Mohmmedwee\SvgParser\SvgParser;
 use PHPUnit\Framework\TestCase;
 
 final class SvgParserTest extends TestCase

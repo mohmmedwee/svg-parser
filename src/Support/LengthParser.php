@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Ostah\SvgParser\Support;
+namespace Mohmmedwee\SvgParser\Support;
 
 final class LengthParser
 {

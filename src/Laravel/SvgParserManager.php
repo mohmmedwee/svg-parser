@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Ostah\SvgParser\Laravel;
+namespace Mohmmedwee\SvgParser\Laravel;
 
-use Ostah\SvgParser\Dom\SvgDocument;
-use Ostah\SvgParser\Flip\LayoutFlipper;
-use Ostah\SvgParser\SvgParser;
-use Ostah\SvgParser\Text\TextExtractor;
-use Ostah\SvgParser\Text\TextTranslator;
+use Mohmmedwee\SvgParser\Dom\SvgDocument;
+use Mohmmedwee\SvgParser\Flip\LayoutFlipper;
+use Mohmmedwee\SvgParser\SvgParser;
+use Mohmmedwee\SvgParser\Text\TextExtractor;
+use Mohmmedwee\SvgParser\Text\TextTranslator;
 
 /**
  * Laravel container entry-point (bound as `svg-parser`).
