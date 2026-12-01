@@ -4,6 +4,8 @@ Extract text, translate strings, and flip SVG layouts for RTL/LTR.
 
 Laravel package — call it from your app (facade or DI). No CLI.
 
+Methods are independent. You can **flip only**, translate only, extract only, or chain them.
+
 ## Install
 
 ```bash
@@ -34,14 +36,79 @@ Optional config:
 php artisan vendor:publish --tag=svg-parser-config
 ```
 
-## Usage in Laravel
+## Flip only (RTL / LTR)
 
-### Facade
+Use this when the SVG text is already translated (or you only need layout mirrored).
+
+```php
+use SvgParser;
+
+SvgParser::load(storage_path('app/diagram.svg'))
+    ->flip('rtl')
+    ->save(storage_path('app/diagram.rtl.svg'));
+```
+
+Flip back to LTR:
+
+```php
+SvgParser::load(storage_path('app/diagram.rtl.svg'))
+    ->flip('ltr')
+    ->save(storage_path('app/diagram.ltr.svg'));
+```
+
+From a string (no file):
+
+```php
+$xml = SvgParser::fromString($svgXml)
+    ->flip('rtl')
+    ->toXml();
+```
+
+With dependency injection:
+
+```php
+use Mohmmedwee\SvgParser\Laravel\SvgParserManager;
+
+public function __construct(private SvgParserManager $svg) {}
+
+public function mirror(string $path, string $out): void
+{
+    $this->svg->load($path)->flip('rtl')->save($out);
+}
+```
+
+`flip()` with no argument uses `config('svg-parser.default_flip_direction')` (default `rtl`).
+
+## Extract texts only
 
 ```php
 use SvgParser;
 
 $texts = SvgParser::load(storage_path('app/diagram.svg'))->extractTexts();
+
+// [
+//   ['id' => 0, 'path' => 'text < g#header', 'text' => 'Hello', 'script' => 'ltr'],
+//   ...
+// ]
+```
+
+## Translate only
+
+```php
+use SvgParser;
+
+SvgParser::load(storage_path('app/diagram.svg'))
+    ->translate([
+        'Hello' => 'مرحبا',
+        'World' => 'العالم',
+    ])
+    ->save(storage_path('app/diagram.ar.svg'));
+```
+
+## Translate + flip
+
+```php
+use SvgParser;
 
 SvgParser::load(storage_path('app/diagram.svg'))
     ->translate([
@@ -52,37 +119,6 @@ SvgParser::load(storage_path('app/diagram.svg'))
     ->save(storage_path('app/diagram.ar.rtl.svg'));
 ```
 
-### Dependency injection
-
-```php
-use Mohmmedwee\SvgParser\Laravel\SvgParserManager;
-
-class LocalizeSvgAction
-{
-    public function __construct(private SvgParserManager $svg) {}
-
-    public function handle(string $path, array $map, string $out): void
-    {
-        $this->svg
-            ->load($path)
-            ->translate($map)
-            ->flip('rtl')
-            ->save($out);
-    }
-}
-```
-
-### From XML string
-
-```php
-use SvgParser;
-
-$xml = SvgParser::fromString($svgXml)
-    ->translate($map)
-    ->flip('rtl')
-    ->toXml();
-```
-
 ## API
 
 | Method | Description |
@@ -91,7 +127,7 @@ $xml = SvgParser::fromString($svgXml)
 | `fromString($xml)` | Open SVG XML |
 | `extractTexts()` | List translatable strings |
 | `translate($map)` | Replace text (`source => target` or id map) |
-| `flip('rtl'\|'ltr')` | Mirror layout (default from config) |
+| `flip('rtl'\|'ltr')` | Mirror layout only (optional; default from config) |
 | `save($path)` | Write file |
 | `toXml()` | Return XML string |
 
