@@ -7,6 +7,7 @@ namespace Mohmmedwee\SvgParser\Flip;
 use DOMElement;
 use DOMNode;
 use Mohmmedwee\SvgParser\Dom\SvgDocument;
+use Mohmmedwee\SvgParser\Exceptions\InvalidFlipDirectionException;
 use Mohmmedwee\SvgParser\Support\LengthParser;
 use Mohmmedwee\SvgParser\Support\ScriptDetector;
 
@@ -31,15 +32,12 @@ final class LayoutFlipper
 
     public function flip(SvgDocument $document, string $direction): void
     {
-        $direction = strtolower($direction);
+        $direction = strtolower(trim($direction));
         if (! in_array($direction, ['rtl', 'ltr'], true)) {
-            throw new \InvalidArgumentException('Direction must be rtl or ltr');
+            throw InvalidFlipDirectionException::for($direction);
         }
 
         $root = $document->root();
-        if ($root === null) {
-            return;
-        }
 
         $already = $root->getAttribute('data-flip');
         $mirrored = $this->findFlipRoots($document) !== [];

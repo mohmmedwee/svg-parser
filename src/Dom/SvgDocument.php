@@ -8,6 +8,8 @@ use DOMDocument;
 use DOMElement;
 use DOMXPath;
 use Mohmmedwee\SvgParser\Exceptions\InvalidSvgException;
+use Mohmmedwee\SvgParser\Exceptions\SvgFileNotFoundException;
+use Mohmmedwee\SvgParser\Exceptions\SvgSaveException;
 
 final class SvgDocument
 {
@@ -29,13 +31,13 @@ final class SvgDocument
 
     public static function fromFile(string $path): self
     {
-        if (! is_readable($path)) {
-            throw new InvalidSvgException("Cannot read SVG file: {$path}");
+        if ($path === '' || ! is_file($path) || ! is_readable($path)) {
+            throw SvgFileNotFoundException::forPath($path);
         }
 
         $xml = file_get_contents($path);
         if ($xml === false) {
-            throw new InvalidSvgException("Cannot read SVG file: {$path}");
+            throw SvgFileNotFoundException::forPath($path);
         }
 
         return self::fromString($xml, $path);
@@ -43,16 +45,28 @@ final class SvgDocument
 
     public static function fromString(string $xml, ?string $sourcePath = null): self
     {
+        if (trim($xml) === '') {
+            throw InvalidSvgException::emptyContent();
+        }
+
         $dom = new DOMDocument('1.0', 'UTF-8');
         $dom->preserveWhiteSpace = true;
         $dom->formatOutput = false;
 
         if (! $dom->loadXML($xml, LIBXML_NOERROR | LIBXML_NOWARNING)) {
-            throw new InvalidSvgException(
-                $sourcePath !== null
-                    ? "Failed to parse SVG: {$sourcePath}"
-                    : 'Failed to parse SVG string'
-            );
+            throw $sourcePath !== null
+                ? InvalidSvgException::forPath($sourcePath)
+                : InvalidSvgException::forString();
+        }
+
+        $root = $dom->documentElement;
+        if (! $root instanceof DOMElement) {
+            throw InvalidSvgException::missingRoot();
+        }
+
+        $name = strtolower($root->localName ?: $root->nodeName);
+        if ($name !== 'svg') {
+            throw InvalidSvgException::missingRoot();
         }
 
         return new self($dom, $sourcePath);
@@ -68,11 +82,14 @@ final class SvgDocument
         return $this->xpath;
     }
 
-    public function root(): ?DOMElement
+    public function root(): DOMElement
     {
         $root = $this->dom->documentElement;
+        if (! $root instanceof DOMElement) {
+            throw InvalidSvgException::missingRoot();
+        }
 
-        return $root instanceof DOMElement ? $root : null;
+        return $root;
     }
 
     public function sourcePath(): ?string
@@ -82,14 +99,32 @@ final class SvgDocument
 
     public function save(string $path): void
     {
+        if (trim($path) === '') {
+            throw SvgSaveException::emptyPath();
+        }
+
+        $dir = dirname($path);
+        if ($dir !== '' && $dir !== '.' && ! is_dir($dir)) {
+            throw SvgSaveException::forPath($path);
+        }
+
         $this->dom->encoding = 'UTF-8';
-        $this->dom->save($path);
+        $result = $this->dom->save($path);
+
+        if ($result === false) {
+            throw SvgSaveException::forPath($path);
+        }
     }
 
     public function toXml(): string
     {
         $this->dom->encoding = 'UTF-8';
+        $xml = $this->dom->saveXML();
 
-        return (string) $this->dom->saveXML();
+        if ($xml === false || $xml === '') {
+            throw InvalidSvgException::forString();
+        }
+
+        return $xml;
     }
 }

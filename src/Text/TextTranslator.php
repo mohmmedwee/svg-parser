@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mohmmedwee\SvgParser\Text;
 
 use Mohmmedwee\SvgParser\Dom\SvgDocument;
+use Mohmmedwee\SvgParser\Exceptions\InvalidTranslationMapException;
 
 final class TextTranslator
 {
@@ -22,6 +23,10 @@ final class TextTranslator
      */
     public function translate(SvgDocument $document, array $map): void
     {
+        if ($map === []) {
+            throw InvalidTranslationMapException::empty();
+        }
+
         $byId = [];
         $byText = [];
 
@@ -35,6 +40,10 @@ final class TextTranslator
             } else {
                 $byText[(string) $k] = $v;
             }
+        }
+
+        if ($byId === [] && $byText === []) {
+            throw InvalidTranslationMapException::noUsableEntries();
         }
 
         uksort($byText, static fn ($a, $b) => mb_strlen($b) <=> mb_strlen($a));

@@ -131,6 +131,32 @@ SvgParser::load(storage_path('app/diagram.svg'))
 | `save($path)` | Write file |
 | `toXml()` | Return XML string |
 
+## Exceptions
+
+All package errors extend `Mohmmedwee\SvgParser\Exceptions\SvgParserException`.
+
+| Exception | When |
+|-----------|------|
+| `SvgFileNotFoundException` | File missing / not readable |
+| `InvalidSvgException` | Empty, invalid XML, or no `<svg>` root |
+| `InvalidFlipDirectionException` | Direction not `rtl` or `ltr` |
+| `InvalidTranslationMapException` | Empty map or no usable entries |
+| `SvgSaveException` | Empty path or write failure |
+
+Laravel example:
+
+```php
+use Mohmmedwee\SvgParser\Exceptions\SvgParserException;
+use SvgParser;
+
+try {
+    SvgParser::load($path)->flip('rtl')->save($out);
+} catch (SvgParserException $e) {
+    report($e);
+    // handle or rethrow
+}
+```
+
 ## Example
 
 ```bash
