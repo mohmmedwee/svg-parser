@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Mohmmedwee\SvgParser\Flip;
+namespace Ostah\SvgParser\Flip;
 
 use DOMElement;
 use DOMNode;
-use Mohmmedwee\SvgParser\Dom\SvgDocument;
-use Mohmmedwee\SvgParser\Exceptions\InvalidFlipDirectionException;
-use Mohmmedwee\SvgParser\Support\LengthParser;
-use Mohmmedwee\SvgParser\Support\ScriptDetector;
+use Ostah\SvgParser\Dom\SvgDocument;
+use Ostah\SvgParser\Exceptions\InvalidFlipDirectionException;
+use Ostah\SvgParser\Support\LengthParser;
+use Ostah\SvgParser\Support\ScriptDetector;
 
 /**
  * Horizontal layout flip for RTL/LTR using a mirror group + text unmirror.

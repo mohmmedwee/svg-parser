@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Mohmmedwee\SvgParser\Text;
+namespace Ostah\SvgParser\Text;
 
 use DOMElement;
 use DOMNode;
 use DOMText;
-use Mohmmedwee\SvgParser\Dom\SvgDocument;
-use Mohmmedwee\SvgParser\Support\ScriptDetector;
+use Ostah\SvgParser\Dom\SvgDocument;
+use Ostah\SvgParser\Support\ScriptDetector;
 
 final class TextExtractor
 {

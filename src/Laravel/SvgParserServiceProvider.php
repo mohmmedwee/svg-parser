@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Mohmmedwee\SvgParser\Laravel;
+namespace Ostah\SvgParser\Laravel;
 
-use Mohmmedwee\SvgParser\Flip\LayoutFlipper;
-use Mohmmedwee\SvgParser\Text\TextExtractor;
-use Mohmmedwee\SvgParser\Text\TextTranslator;
+use Ostah\SvgParser\Flip\LayoutFlipper;
+use Ostah\SvgParser\Text\TextExtractor;
+use Ostah\SvgParser\Text\TextTranslator;
 use Illuminate\Support\ServiceProvider;
 
 final class SvgParserServiceProvider extends ServiceProvider

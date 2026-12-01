@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Mohmmedwee\SvgParser\Support;
+namespace Ostah\SvgParser\Support;
 
 final class ScriptDetector
 {

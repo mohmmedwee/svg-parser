@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Mohmmedwee\SvgParser\Dom;
+namespace Ostah\SvgParser\Dom;
 
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
-use Mohmmedwee\SvgParser\Exceptions\InvalidSvgException;
-use Mohmmedwee\SvgParser\Exceptions\SvgFileNotFoundException;
-use Mohmmedwee\SvgParser\Exceptions\SvgSaveException;
+use Ostah\SvgParser\Exceptions\InvalidSvgException;
+use Ostah\SvgParser\Exceptions\SvgFileNotFoundException;
+use Ostah\SvgParser\Exceptions\SvgSaveException;
 
 final class SvgDocument
 {

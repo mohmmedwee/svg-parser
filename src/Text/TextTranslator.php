@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Mohmmedwee\SvgParser\Text;
+namespace Ostah\SvgParser\Text;
 
-use Mohmmedwee\SvgParser\Dom\SvgDocument;
-use Mohmmedwee\SvgParser\Exceptions\InvalidTranslationMapException;
+use Ostah\SvgParser\Dom\SvgDocument;
+use Ostah\SvgParser\Exceptions\InvalidTranslationMapException;
 
 final class TextTranslator
 {

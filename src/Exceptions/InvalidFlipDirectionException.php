@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Mohmmedwee\SvgParser\Exceptions;
+namespace Ostah\SvgParser\Exceptions;
 
 final class InvalidFlipDirectionException extends SvgParserException
 {

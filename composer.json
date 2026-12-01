@@ -1,5 +1,5 @@
 {
-    "name": "mohmmedwee/svg-parser",
+    "name": "ostah/svg-parser",
     "description": "Extract, translate, and LTR/RTL-flip SVG documents. Laravel-ready.",
     "type": "library",
     "license": "MIT",
@@ -12,8 +12,8 @@
     ],
     "authors": [
         {
-            "name": "mohmmedwee",
-            "homepage": "https://github.com/mohmmedwee"
+            "name": "Ostah",
+            "homepage": "https://github.com/Ostah"
         }
     ],
     "require": {
@@ -30,21 +30,21 @@
     },
     "autoload": {
         "psr-4": {
-            "Mohmmedwee\\SvgParser\\": "src/"
+            "Ostah\\SvgParser\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Mohmmedwee\\SvgParser\\Tests\\": "tests/"
+            "Ostah\\SvgParser\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Mohmmedwee\\SvgParser\\Laravel\\SvgParserServiceProvider"
+                "Ostah\\SvgParser\\Laravel\\SvgParserServiceProvider"
             ],
             "aliases": {
-                "SvgParser": "Mohmmedwee\\SvgParser\\Laravel\\Facades\\SvgParser"
+                "SvgParser": "Ostah\\SvgParser\\Laravel\\Facades\\SvgParser"
             }
         }
     },

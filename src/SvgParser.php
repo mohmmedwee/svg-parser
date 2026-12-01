@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Mohmmedwee\SvgParser;
+namespace Ostah\SvgParser;
 
-use Mohmmedwee\SvgParser\Dom\SvgDocument;
-use Mohmmedwee\SvgParser\Flip\LayoutFlipper;
-use Mohmmedwee\SvgParser\Text\TextExtractor;
-use Mohmmedwee\SvgParser\Text\TextTranslator;
+use Ostah\SvgParser\Dom\SvgDocument;
+use Ostah\SvgParser\Flip\LayoutFlipper;
+use Ostah\SvgParser\Text\TextExtractor;
+use Ostah\SvgParser\Text\TextTranslator;
 
 /**
  * Fluent SVG extract / translate / LTR↔RTL flip API.
